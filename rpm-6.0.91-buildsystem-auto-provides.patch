@@ -1,35 +1,17 @@
---- a/docs/manual/buildsystem.md
-+++ b/docs/manual/buildsystem.md
-@@ -24,9 +24,10 @@
- Declaring a build system automatically adds
- `BuildRequires: rpm-build(cmake)` so the package that ships the
- corresponding macros can be installed before the build (mock and similar
--tools will pull it in on a clean builder). Packages that provide
--buildsystem macros should therefore also
--`Provides: rpm-build(<name>)`.
-+tools will pull it in on a clean builder). Packages that ship
-+`%buildsystem_<name>_*` macros in a `macros.*` file under
-+`%{_rpmmacrodir}` automatically get `Provides: rpm-build(<name>)` from
-+the `rpm_macro` dependency generator — no manual Provides line is needed.
- 
- However it's common to have to manually tweak a thing or two. There are
- several ways how to accomplish this, what's appropriate depends on the
-@@ -114,11 +115,8 @@
+--- a/docs/manual/buildsystem.md	2026-12-11 12:07:27.000000000 +0100
++++ b/docs/manual/buildsystem.md	2026-12-12 21:39:08.859795056 +0100
+@@ -84,6 +84,9 @@
  %buildsystem_autotools_install() %make_install %*
  ```
  
--The package shipping these macros should also:
--
--```
--Provides: rpm-build(autotools)
--```
 +Packaging those macros as e.g. `%{_rpmmacrodir}/macros.autotools` is
 +enough for the generator to emit `Provides: rpm-build(autotools)`.
- 
++
  ## Global defaults
  
---- a/scripts/rpm_macros_provides.sh
-+++ b/scripts/rpm_macros_provides.sh
+ While the actual steps to build and install obviously differ greatly among
+--- a/scripts/rpm_macros_provides.sh	2026-12-11 12:07:27.000000000 +0100
++++ b/scripts/rpm_macros_provides.sh	2026-12-12 21:39:08.856986481 +0100
 @@ -1,12 +1,15 @@
  #!/bin/bash -e
  
@@ -137,9 +119,9 @@
 +	echo "rpm-build(${name})"
      done
  done
---- a/tests/rpmbuild.at
-+++ b/tests/rpmbuild.at
-@@ -303,6 +303,53 @@
+--- a/tests/rpmbuild.at	2026-12-11 12:07:27.000000000 +0100
++++ b/tests/rpmbuild.at	2026-12-12 21:39:08.859083987 +0100
+@@ -265,6 +265,53 @@
  [])
  RPMTEST_CLEANUP
  

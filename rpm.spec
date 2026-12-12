@@ -92,11 +92,11 @@
 
 Summary:	The RPM package management system
 Name:		rpm
-Version:	6.1.0
-Release:	%{?snapver:0.%{snapver}.}2
+Version:	6.1.1
+Release:	%{?snapver:0.%{snapver}.}1
 Group:		System/Configuration/Packaging
 Url:		https://www.rpm.org/
-Source0:	http://ftp.rpm.org/releases/%{srcdir}/%{name}-%{srcver}.tar.bz2
+Source0:	https://github.com/rpm-software-management/rpm/releases/download/rpm-%{srcver}-release/%{name}-%{srcver}.tar.bz2
 %define pgpr_version 1.3
 Source1:	https://github.com/rpm-software-management/libpgpr/archive/refs/tags/%{pgpr_version}.tar.gz#/libpgpr-%{pgpr_version}.tar.gz
 # extracted from http://pkgs.fedoraproject.org/cgit/redhat-rpm-config.git/plain/macros:
