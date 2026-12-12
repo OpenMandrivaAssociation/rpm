@@ -304,7 +304,6 @@ BuildRequires:	gnupg2
 %endif
 %ifarch riscv64
 BuildRequires:	atomic-devel
-BuildRequires:	clang
 %endif
 
 Requires:	setup >= 2.9.1
